@@ -40,7 +40,7 @@ Het overzicht met de afhankelijkheden en de eigenaars staat in `docs/planning.md
 - **Context gaat via bestanden, niet via chats.** Wat af is staat in de `tasks.md` van elk blok (vinkjes), hoe en waarom in `docs/voortgang.md` (overdrachtsnotities), wie welk blok heeft in `docs/planning.md`. Lees die altijd voor je aan een taak begint.
 - **AI-logboek**: elk AI-gebruik komt in `docs/ai-logboek.md`. Dat is nodig voor de AI-verantwoording. `/klaar` schrijft de regel zelf.
 - **Git**: iedereen werkt op `main`, geen aparte branches. Altijd `git pull` voor je begint, en `git pull --rebase` voor je pusht. Archiveren gebeurt ook op `main`.
-- **Wie is de student?** De commando's herkennen de student aan `git config user.name`. Dat moet overeenkomen met de naam in `docs/planning.md` (Jalil, Yorben of Pros).
+- **Wie is de student?** De commando's herkennen de student aan `git config user.name`. `/claim` schrijft precies die naam als eigenaar in `docs/planning.md`, dus elke student gebruikt altijd dezelfde git-naam (Jalil gebruikt "Chidoya").
 - **OpenSpec-CLI**: gebruik `openspec` rechtstreeks als dat commando bestaat. Bestaat het niet en staat het in WSL (zoals bij Jalil), roep het dan aan via `wsl.exe -e bash -ic 'cd "<pad in /mnt/...>" && openspec ...'`.
 
 ## Veiligheid en ethiek (harde grenzen)

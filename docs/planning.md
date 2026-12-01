@@ -31,9 +31,9 @@ G  verslag-presentatie (skelet: taken 1.1, 2.1, 3.1)
 
 ## Wie kiest wat
 
-Groep: Jalil, Yorben, Pros.
+Groep: Jalil (git-naam: Chidoya), Yorben, Pros.
 
-Iedereen kiest **zelf** een blok met `/claim`; dat commando vult de kolom "Eigenaar" hierboven in. Een blok heeft
+Iedereen kiest **zelf** een blok met `/claim`; dat commando vult de kolom "Eigenaar" hierboven in met je git-naam. Een blok heeft
 in principe één eigenaar. Samen een blok doen of een blok overnemen kan, maar spreek dat eerst met de eigenaar af.
 Is je blok af of moet het wachten, kies dan een volgend vrij blok.
 

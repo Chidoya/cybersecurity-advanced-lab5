@@ -12,7 +12,7 @@ Wie welk blok heeft, staat in `docs/planning.md`.
 
 - [ ] Lees samen `CLAUDE.md` en `docs/planning.md` en spreek de workflow af
 - [ ] Maak de private GitHub-repo aan en geef iedereen toegang (iedereen werkt op `main`)
-- [ ] Iedereen zet in de repo zijn voornaam als git-naam: `git config user.name "Jalil"` (of Yorben, Pros), want de commando's herkennen je daaraan
+- [ ] Iedereen heeft een git-naam ingesteld (`git config user.name`) en houdt die altijd dezelfde, want de commando's herkennen je daaraan (zie `HANDLEIDING.md`)
 - [ ] Iedereen kiest een eerste blok met `/claim`
 - [ ] Vul de data (demo, generale repetitie) in `docs/planning.md` in
 
