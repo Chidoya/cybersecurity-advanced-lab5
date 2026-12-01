@@ -9,7 +9,7 @@ Blok A — afhankelijkheden: geen. Zie `docs/planning.md`.
 
 ## 2. Netwerk en isolatie
 
-- [ ] 2.1 Zet een intern/host-only netwerk op tussen beide VM's; klaar als de aanvaller-VM de doel-VM kan pingen
+- [x] 2.1 Zet een intern/host-only netwerk op tussen beide VM's; klaar als de aanvaller-VM de doel-VM kan pingen
 - [ ] 2.2 Controleer de isolatie en documenteer de netwerkinstellingen in `docs/opstelling.md`; klaar als de doel-VM niet bereikbaar is vanaf de host-LAN en de instelling die dat garandeert beschreven staat
 
 ## 3. Herstelpunt

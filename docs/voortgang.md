@@ -29,6 +29,13 @@ Nieuwste notitie bovenaan. Sjabloon:
 - **Voor de volgende:** wat je collega moet weten of eerst moet doen
 ```
 
+### 2026-12-01 — lab-vms 2.1: netwerk tussen Kali en doel-VM — Yorben
+- **Wat gedaan:** VMware host-only netwerk op `192.168.150.0/24`, zonder DHCP en zonder NAT. Kali op `192.168.150.3` (handmatig), doel-VM op `192.168.150.20` (handmatig via netplan). `ping -c 3 192.168.150.20` vanuit Kali werkt, 0% verlies.
+- **Waar staat het:** VMnet11 in de Virtual Network Editor van VMware. Netplan-bestand `/etc/netplan/99-lab.yaml` in de doel-VM. Kali via NetworkManager.
+- **Beslissingen:** vaste adressen buiten de DHCP-pool, zonder gateway en DNS op dit netwerk. Zo heeft het labonetwerk geen route naar buiten.
+- **Valkuilen:** het subnet op de host stond eerst op `192.168.50.0/24`. Dat is gewijzigd, zodat het overeenkomt met de adressen in de VM's.
+- **Voor de volgende:** taak 2.2 controleert de isolatie. Daarin hoort een test dat internet onbereikbaar is (bijv. `ping -c 2 8.8.8.8` moet falen, en `ip route` mag geen default route tonen). Die is nog niet aangetoond. Ook de host-LAN-test hoort in 2.2. Noteer de adressen in `docs/opstelling.md`.
+
 ### 2026-12-01 — lab-vms 1.2: doel-VM met Docker — Yorben
 - **Wat gedaan:** Ubuntu Server (26.04, hostname `ubuntu`) als doel-VM. Docker Engine 29.10.1 en het Compose-plugin (v5.8.1) geïnstalleerd. `docker run hello-world` werkt, en `docker compose version` werkt.
 - **Waar staat het:** VM `ubuntu` op de laptop van Yorben. Het Docker-installatiepad staat in de officiële Docker-docs voor Ubuntu.
