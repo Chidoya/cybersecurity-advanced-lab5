@@ -1,0 +1,10 @@
+# AI-logboek lab 5
+
+Basis voor de AI-verantwoording in het verslag. Eén regel per AI-gebruik. `/klaar` voegt na elke taak zelf een regel toe;
+kijk ze na en vul aan waar nodig.
+
+| Datum | Wie | Tool | Waarvoor | Wat we zelf deden met het resultaat |
+|---|---|---|---|---|
+| 2026-12-01 | Jalil | Claude Code | Opdracht uitgelegd; CVE-2026-18963 opgezocht en getoetst aan de voorwaarden van de opdracht | Bronnen (Red Hat, CVE-record) zelf nagekeken; CVE-keuze in de groep bevestigd |
+| 2026-12-01 | Jalil | Claude Code | OpenSpec-planning opgesteld en opgedeeld in 7 parallelle blokken met afhankelijkheden | Opdeling, taken en afhankelijkheden zelf bijgestuurd (blokken, parallel werken, verslagdrafts toegestaan) |
+| 2026-12-01 | Jalil | Claude Code | Groepsworkflow (`CLAUDE.md`, `/orientatie`, `/claim`, `/volgende`, `/klaar`) en verslagsjabloon gemaakt | Workflow zelf ontworpen en bijgestuurd (zelf blokken kiezen, `/claim`, werken op main) |

@@ -1,0 +1,16 @@
+# Grote of gevoelige bestanden die niet in de repo horen
+.env
+*.tar
+*.ova
+*.ovf
+*.vmdk
+*.vdi
+*.qcow2
+
+# Opnames van de demo (te groot voor git; bewaar ze apart)
+*.mp4
+*.mkv
+
+# OS-rommel
+.DS_Store
+Thumbs.db

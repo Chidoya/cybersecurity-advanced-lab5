@@ -1,0 +1,37 @@
+# Voortgang lab 5 — overdrachtslog
+
+**Waarom dit bestand naast `tasks.md`?**
+- `tasks.md` zegt **wat** af is: een vinkje per taak.
+- Dit bestand zegt **hoe en waarom**: wat iemand precies deed, waar het staat, welke keuzes er gemaakt werden,
+  wat misliep, en wat de volgende moet weten. Dat staat niet in een vinkje.
+
+`/klaar` schrijft hier na elke taak een korte notitie, en `/orientatie` leest ze om je bij te praten.
+Wie welk blok heeft, staat in `docs/planning.md`.
+
+## Startafspraken (één keer, met de hele groep)
+
+- [ ] Lees samen `CLAUDE.md` en `docs/planning.md` en spreek de workflow af
+- [ ] Maak de private GitHub-repo aan en geef iedereen toegang (iedereen werkt op `main`)
+- [ ] Iedereen zet in de repo zijn voornaam als git-naam: `git config user.name "Jalil"` (of Yorben, Pros), want de commando's herkennen je daaraan
+- [ ] Iedereen kiest een eerste blok met `/claim`
+- [ ] Vul de data (demo, generale repetitie) in `docs/planning.md` in
+
+## Logboek
+
+Nieuwste notitie bovenaan. Sjabloon:
+
+```
+### JJJJ-MM-DD — <blok> X.Y: <korte titel> — <naam>
+- **Wat gedaan:** wat is er gebouwd, getest of beslist
+- **Waar staat het:** bestanden, commando's, VM/container (links)
+- **Beslissingen:** wat we kozen en waarom
+- **Valkuilen:** wat misliep en hoe we het oplosten
+- **Voor de volgende:** wat je collega moet weten of eerst moet doen
+```
+
+### 2026-12-01 — Projectopzet — Jalil
+- **Wat gedaan:** CVE-2026-18963 gekozen en getoetst aan de opdracht (kritiek, publieke PoC's, kwetsbare versie vrij beschikbaar, webkwetsbaarheid). De planning opgedeeld in 7 OpenSpec-blokken met afhankelijkheden. `CLAUDE.md`, de commando's `/orientatie`, `/claim`, `/volgende` en `/klaar` en het verslagsjabloon aangemaakt.
+- **Waar staat het:** [planning.md](planning.md), [architectuur.md](architectuur.md), [openspec/changes/](../openspec/changes/), [CLAUDE.md](../CLAUDE.md), [verslag-template.md](verslag-template.md)
+- **Beslissingen:** Docker-opstelling met Keycloak + PostgreSQL + Mailpit achter BunkerWeb; een gepatchte Keycloak om de fix te tonen; elk blok is een eigen change die gearchiveerd wordt zodra het af is; iedereen kiest zelf zijn blok.
+- **Valkuilen:** de exacte kwetsbare/gepatchte versie is nog niet officieel bevestigd (`keycloak-doelwit` 1.1). Hoe we Execution aantonen is nog open (`exploit-onderzoek` 3.1).
+- **Voor de volgende:** doe eerst de startafspraken hierboven. Daarna kunnen A, B, C en het skelet van G meteen parallel starten.
