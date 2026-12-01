@@ -4,7 +4,7 @@ Blok A — afhankelijkheden: geen. Zie `docs/planning.md`.
 
 ## 1. Virtuele machines
 
-- [ ] 1.1 Maak (of hergebruik) een aanvaller-VM (Linux, bv. Kali); klaar als de VM opstart en `nmap`, `curl` en Python werken
+- [x] 1.1 Maak (of hergebruik) een aanvaller-VM (Linux, bv. Kali); klaar als de VM opstart en `nmap`, `curl` en Python werken
 - [ ] 1.2 Maak een doel-VM (Linux) met Docker en Docker Compose, met ± 4 GB RAM; klaar als `docker compose version` en `docker run hello-world` werken
 
 ## 2. Netwerk en isolatie

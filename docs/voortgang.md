@@ -29,6 +29,13 @@ Nieuwste notitie bovenaan. Sjabloon:
 - **Voor de volgende:** wat je collega moet weten of eerst moet doen
 ```
 
+### 2026-12-01 — lab-vms 1.1: aanvaller-VM — Yorben
+- **Wat gedaan:** Kali-VM aangemaakt. Gecontroleerd in de VM: `nmap` 7.99, `curl` 8.20.0 en Python 3.13.12 werken.
+- **Waar staat het:** VM `kali` op de laptop van Yorben. Netwerk nog niet ingesteld (dat is taak 2.1); de VM-naam komt in `docs/opstelling.md` bij taak 3.1.
+- **Beslissingen:** Kali als aanvaller-VM, omdat de recon-tools er al op staan (zie [design.md](../openspec/changes/lab-vms/design.md)).
+- **Valkuilen:** geen.
+- **Voor de volgende:** taak 2.1 zet het netwerk op, en de NAT-adapter moet dan uit. Voor de pulls van taak 1.2 (Docker in de doel-VM) heb je de NAT-adapter wel nodig. Zet hem daarvoor tijdelijk aan en daarna weer uit.
+
 ### 2026-12-01 — Projectopzet — Jalil
 - **Wat gedaan:** CVE-2026-18963 gekozen en getoetst aan de opdracht (kritiek, publieke PoC's, kwetsbare versie vrij beschikbaar, webkwetsbaarheid). De planning opgedeeld in 7 OpenSpec-blokken met afhankelijkheden. `CLAUDE.md`, de commando's `/orientatie`, `/claim`, `/volgende` en `/klaar` en het verslagsjabloon aangemaakt.
 - **Waar staat het:** [planning.md](planning.md), [architectuur.md](architectuur.md), [openspec/changes/](../openspec/changes/), [CLAUDE.md](../CLAUDE.md), [verslag-template.md](verslag-template.md)
