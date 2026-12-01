@@ -29,6 +29,13 @@ Nieuwste notitie bovenaan. Sjabloon:
 - **Voor de volgende:** wat je collega moet weten of eerst moet doen
 ```
 
+### 2026-12-01 — lab-vms 1.2: doel-VM met Docker — Yorben
+- **Wat gedaan:** Ubuntu Server (26.04, hostname `ubuntu`) als doel-VM. Docker Engine 29.10.1 en het Compose-plugin (v5.8.1) geïnstalleerd. `docker run hello-world` werkt, en `docker compose version` werkt.
+- **Waar staat het:** VM `ubuntu` op de laptop van Yorben. Het Docker-installatiepad staat in de officiële Docker-docs voor Ubuntu.
+- **Beslissingen:** een aparte VM naast Kali, zodat aanval en doelwit gescheiden blijven. Docker in de doel-VM, zodat een containerreset snel en schoon kan.
+- **Valkuilen:** (1) apt bleef falen op de installer-cd (`file:/cdrom`). Opgelost door `/etc/apt/sources.list.d/cdrom.sources` te verplaatsen. (2) Na de Docker-installatie was de service niet gestart. Opgelost met `sudo systemctl start docker`.
+- **Voor de volgende:** `hello-world` bewijst alleen dat Docker werkt, niet dat een opstelling goed is ingesteld. Taak 2.1 zet het interne netwerk op tussen Kali en de doel-VM. Zet de NAT-adapter na de pull uit. De `hello-world`-image staat nu lokaal.
+
 ### 2026-12-01 — lab-vms 1.1: aanvaller-VM — Yorben
 - **Wat gedaan:** Kali-VM aangemaakt. Gecontroleerd in de VM: `nmap` 7.99, `curl` 8.20.0 en Python 3.13.12 werken.
 - **Waar staat het:** VM `kali` op de laptop van Yorben. Netwerk nog niet ingesteld (dat is taak 2.1); de VM-naam komt in `docs/opstelling.md` bij taak 3.1.
