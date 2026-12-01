@@ -19,7 +19,7 @@ G  verslag-presentatie (skelet: taken 1.1, 2.1, 3.1)
 
 | Blok | Change | Hangt af van | Eigenaar |
 |---|---|---|---|
-| A | `lab-vms` | — | ___ |
+| A | `lab-vms` | — | Yorben |
 | B | `keycloak-doelwit` | — (alleen taak 4.1 heeft A nodig) | ___ |
 | C | `exploit-onderzoek` | — | ___ |
 | D | `bunkerweb-proxy` | B taak 2.1 | ___ |
