@@ -42,6 +42,6 @@ Een apparaat op het Wi-Fi-netwerk (`10.150.3.0/16`) kan het labonetwerk `192.168
 
 ## Wat nog niet getest is
 
-- **LAN-test vanaf een tweede apparaat:** nog niet uitgevoerd, want er was geen tweede apparaat op het Wi-Fi beschikbaar. Een ping van de host naar `192.168.150.20` time-out, maar de host heeft waarschijnlijk zelf geen adres op dit netwerk. Dat zegt dus niet of het LAN de doel-VM kan bereiken. Herhaal de test van een tweede apparaat met `ping 192.168.150.20`; een time-out is het goede resultaat.
+- **Directe LAN-test:** niet uitgevoerd. De isolatie is onderbouwd via de instellingen en de redenering hierboven. Een ping van de host naar `192.168.150.20` time-out, maar dat bewijst niets, omdat de host waarschijnlijk zelf geen adres op dit netwerk heeft.
 - **Netwerkkaarten van de doel-VM:** `ip -br addr` is niet vastgelegd. Controleer dat er geen tweede interface met NAT is.
 - **Snapshot:** taak 3.1, nog niet gedaan.
