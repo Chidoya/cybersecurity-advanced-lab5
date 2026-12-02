@@ -29,6 +29,17 @@ Netwerk en isolatie van de labo-VM's. Hoort bij blok `lab-vms`, taken 2.1 en 2.2
 
 De instellingen die het labonetwerk van buiten afsluiten zijn: geen NAT op VMnet11, geen forwarding op de host en geen default route op de VM's.
 
+## Redenering: waarom het LAN de doel-VM niet bereikt
+
+Een apparaat op het Wi-Fi-netwerk (`10.150.3.0/16`) kan het labonetwerk `192.168.150.0/24` alleen bereiken als er een route naar dat subnet bestaat. Die route is er niet, om vier redenen:
+
+1. **Geen route op het LAN.** Het adres `192.168.150.20` ligt buiten het Wi-Fi-subnet. Een apparaat stuurt het verkeer dus naar zijn standaardgateway (de router van het Wi-Fi-netwerk).
+2. **De host stuurt niet door.** IP-forwarding staat uit op alle Windows-interfaces, dus de host verbindt het Wi-Fi-netwerk niet met VMnet11.
+3. **Het labonetwerk heeft geen uitgang.** VMnet11 heeft geen NAT, en de VM's hebben geen default route. Een VM kan dus niet naar buiten, en het verkeer van buiten heeft geen bekend pad naar binnen.
+4. **Het adres is niet publiek.** `192.168.150.0/24` is een privaat subnet dat de router niet kent. Die laat het pakket dus vallen.
+
+**Enige aanname die logica niet kan bewijzen:** dat de router van het Wi-Fi-netwerk geen statische route naar `192.168.150.0/24` heeft en geen port forwarding naar dat subnet. Dat hoort in de routerinstellingen te staan, en die heb ik niet gecontroleerd.
+
 ## Wat nog niet getest is
 
 - **LAN-test vanaf een tweede apparaat:** nog niet uitgevoerd, want er was geen tweede apparaat op het Wi-Fi beschikbaar. Een ping van de host naar `192.168.150.20` time-out, maar de host heeft waarschijnlijk zelf geen adres op dit netwerk. Dat zegt dus niet of het LAN de doel-VM kan bereiken. Herhaal de test van een tweede apparaat met `ping 192.168.150.20`; een time-out is het goede resultaat.
