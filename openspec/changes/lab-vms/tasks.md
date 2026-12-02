@@ -14,4 +14,4 @@ Blok A — afhankelijkheden: geen. Zie `docs/planning.md`.
 
 ## 3. Herstelpunt
 
-- [ ] 3.1 Neem van beide VM's een snapshot in schone toestand; klaar als je ernaar kan terugkeren en de naam van de snapshot in `docs/opstelling.md` staat
+- [x] 3.1 Neem van beide VM's een snapshot in schone toestand; klaar als je ernaar kan terugkeren en de naam van de snapshot in `docs/opstelling.md` staat

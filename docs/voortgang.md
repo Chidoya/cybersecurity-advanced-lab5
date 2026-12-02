@@ -29,6 +29,13 @@ Nieuwste notitie bovenaan. Sjabloon:
 - **Voor de volgende:** wat je collega moet weten of eerst moet doen
 ```
 
+### 2026-12-02 — lab-vms 3.1: snapshot schone toestand — Yorben
+- **Wat gedaan:** snapshot `schoon-na-installatie` op Kali en de doel-VM, met de VM's uitgeschakeld. Na het terugzetten en opnieuw opstarten staan de adressen nog goed: Kali `192.168.150.3/24` op `eth0`, doel-VM `192.168.150.20/24` op `ens33`.
+- **Waar staat het:** VMware, en de naam in [opstelling.md](docs/opstelling.md) onder "Herstelpunt".
+- **Beslissingen:** de snapshot genomen met de VM's uit en zonder NAT-adapter, en na de netwerkinstelling maar vóór elke aanval.
+- **Valkuilen:** de VM's staan op **VMnet6**, niet op VMnet11 zoals in de notities van 2.1 en 2.2 staat. In de VMware-instelling van die VM's is VMnet6 het host-only netwerk. VMnet6 heeft op de host geen 192.168.150-adres, en dat verklaart de time-out van de host-ping.
+- **Voor de volgende:** blok A is klaar. Blok E (`aanvalsketen`) wacht nog op B t/m 4.1 en C. Blok D wacht op B taak 2.1.
+
 ### 2026-12-01 — lab-vms 2.2: isolatie gedocumenteerd — Yorben
 - **Wat gedaan:** `docs/opstelling.md` aangemaakt met de adressen, de instellingen en de isolatiecontroles. Gecontroleerd: `ping 8.8.8.8` faalt op Kali en op de doel-VM, geen default route op beide, geen forwarding op de host.
 - **Waar staat het:** [opstelling.md](docs/opstelling.md). Instellingen in VMware Virtual Network Editor (VMnet11) en in de VM's zelf.
