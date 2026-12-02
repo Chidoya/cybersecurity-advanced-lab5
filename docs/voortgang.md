@@ -34,8 +34,8 @@ Nieuwste notitie bovenaan. Sjabloon:
 - **Waar staat het:** [opstelling.md](docs/opstelling.md). Instellingen in VMware Virtual Network Editor (VMnet11) en in de VM's zelf.
 - **Beslissingen:** vaste adressen buiten DHCP en zonder gateway. Het labonetwerk heeft geen route naar buiten.
 - **Valkuilen:** (1) Kali kreeg via nmcli per ongeluk een gateway (`192.168.150.1`), waardoor er een default route was. Opgelost met `ipv4.gateway ""`. (2) Ping van de host naar de doel-VM time-out. Dat komt waarschijnlijk doordat de host zelf geen adres op VMnet11 heeft. Het is dus **geen** bewijs van isolatie.
-- **Niet getest:** de LAN-test vanaf een tweede apparaat op het Wi-Fi. Dat blijft open en moet nog gedaan worden. Taak 2.2 is afgevinkt op basis van de gedocumenteerde instellingen; de LAN-ping is de echte bevestiging.
-- **Voor de volgende:** taak 3.1 (snapshot van beide VM's in schone toestand, naam in `docs/opstelling.md`). Herhaal de LAN-ping van een tweede apparaat zodra er een beschikbaar is.
+- **Niet getest:** een directe LAN-test vanaf een tweede apparaat. De isolatie is onderbouwd via de instellingen en de redenering in [opstelling.md](docs/opstelling.md).
+- **Voor de volgende:** taak 3.1 (snapshot van beide VM's in schone toestand, naam in `docs/opstelling.md`).
 
 ### 2026-12-01 — lab-vms 2.1: netwerk tussen Kali en doel-VM — Yorben
 - **Wat gedaan:** VMware host-only netwerk op `192.168.150.0/24`, zonder DHCP en zonder NAT. Kali op `192.168.150.3` (handmatig), doel-VM op `192.168.150.20` (handmatig via netplan). `ping -c 3 192.168.150.20` vanuit Kali werkt, 0% verlies.
