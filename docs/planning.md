@@ -21,7 +21,7 @@ G  verslag-presentatie (skelet: taken 1.1, 2.1, 3.1)
 |---|---|---|---|
 | A | `lab-vms` | — | Yorben |
 | B | `keycloak-doelwit` | — (alleen taak 4.1 heeft A nodig) | chidoya |
-| C | `exploit-onderzoek` | — | ___ |
+| C | `exploit-onderzoek` | — | Yorben |
 | D | `bunkerweb-proxy` | B taak 2.1 | ___ |
 | E | `aanvalsketen` | A, B (t.e.m. 4.1), C | ___ |
 | F | `waf-test` | D, E (t.e.m. 2.2) | ___ |
