@@ -29,6 +29,13 @@ Nieuwste notitie bovenaan. Sjabloon:
 - **Voor de volgende:** wat je collega moet weten of eerst moet doen
 ```
 
+### 2026-12-04 — exploit-onderzoek 2.1: PoC gekozen (Snizi) — Yorben
+- **Wat gedaan:** Claude heeft twee publieke PoC's gelezen en vergeleken (alleen lezen, niet gedraaid). Yorben heeft Snizi gekozen. Gekozen: Snizi ([github.com/Snizi/CVE-2026-18963-Exploit](https://github.com/Snizi/CVE-2026-18963-Exploit)). Afgewezen als basis: prot0tw, omdat de herkomst "reconstructed" is en er geen licentie is.
+- **Waar staat het:** [exploit.md](docs/exploit.md), met de keuze, de bron, de reden en de risico's.
+- **Beslissingen:** Snizi, vanwege de duidelijke root-cause, de modes en de MIT-licentie.
+- **Valkuilen:** de lab-compose van Snizi publiceert de poorten op alle interfaces. Dat moet naar `127.0.0.1` of het host-only netwerk voordat we het draaien. De PoC is niet uitgevoerd.
+- **Voor de volgende:** taak 2.2 (stap voor stap beschrijven en vaststellen wat we moeten aanpassen). Die doet de student zelf. De code staat tijdelijk in de scratchpad, niet in de repo.
+
 ### 2026-12-04 — exploit-onderzoek 1.1: oorzaak en fix uitgelegd — Yorben
 - **Wat gedaan:** `docs/kwetsbaarheid.md` geschreven en de oorzaak en de fix in eigen woorden uitgelegd. De uitleg bevat twee ontbrekende controles: de vlag van de selector is niet gekoppeld aan de stap die hem zette, en het action-token van de e-mailstap wordt niet aan de gebruiker gekoppeld. De fix voegt per stap één controle toe.
 - **Waar staat het:** [kwetsbaarheid.md](docs/kwetsbaarheid.md).
