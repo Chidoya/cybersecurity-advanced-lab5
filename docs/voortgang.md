@@ -29,6 +29,13 @@ Nieuwste notitie bovenaan. Sjabloon:
 - **Voor de volgende:** wat je collega moet weten of eerst moet doen
 ```
 
+### 2026-12-04 — exploit-onderzoek 1.1: oorzaak en fix uitgelegd — Yorben
+- **Wat gedaan:** `docs/kwetsbaarheid.md` geschreven en de oorzaak en de fix in eigen woorden uitgelegd. De uitleg bevat twee ontbrekende controles: de vlag van de selector is niet gekoppeld aan de stap die hem zette, en het action-token van de e-mailstap wordt niet aan de gebruiker gekoppeld. De fix voegt per stap één controle toe.
+- **Waar staat het:** [kwetsbaarheid.md](docs/kwetsbaarheid.md).
+- **Beslissingen:** de tekst is in eigen woorden herschreven. Zinnen uit een AI-draft over een agent-omgeving zijn verwijderd.
+- **Valkuilen:** de eerste versie van het document bevatte zinnen die over een AI-agent gingen, niet over de student, en verwees naar bronnen die niet nagekeken waren. Dat is hersteld.
+- **Voor de volgende:** de bronnen in `docs/kwetsbaarheid.md` moeten nog zelf geopend en nagelezen worden, vooral de Keycloak-commit, de Red Hat-advisory en de GHSA-versies. Het klaar-criterium zegt "elk groepslid": de andere leden moeten de uitleg ook kunnen geven. Volgende taak is 2.1 (code-review van twee PoC's).
+
 ### 2026-12-02 — lab-vms 3.1: snapshot schone toestand — Yorben
 - **Wat gedaan:** snapshot `schoon-na-installatie` op Kali en de doel-VM, met de VM's uitgeschakeld. Na het terugzetten en opnieuw opstarten staan de adressen nog goed: Kali `192.168.150.3/24` op `eth0`, doel-VM `192.168.150.20/24` op `ens33`.
 - **Waar staat het:** VMware, en de naam in [opstelling.md](docs/opstelling.md) onder "Herstelpunt".
