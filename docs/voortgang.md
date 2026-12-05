@@ -29,6 +29,13 @@ Nieuwste notitie bovenaan. Sjabloon:
 - **Voor de volgende:** wat je collega moet weten of eerst moet doen
 ```
 
+### 2026-12-05 — exploit-onderzoek 2.2: PoC stap voor stap beschreven — Yorben
+- **Wat gedaan:** [exploit.md](docs/exploit.md) aangevuld met zes stappen: per stap de request (methode, URL-sjabloon, body), wat er in het antwoord zit, en waarom die stap nodig is. De keten is uitgelegd zonder document: sessie, reset-route, sticky note, geparkeerde e-mailstap, opnieuw openen, lege POST zonder tokencontrole.
+- **Waar staat het:** [exploit.md](docs/exploit.md), onder "Stap 1" tot en met "Stap 6".
+- **Beslissingen:** de requests staan als URL-sjabloon, en niet als code, zodat ze leesbaar zijn voor het verslag.
+- **Valkuilen:** Claude verwees eerst naar functies uit het andere script (prot0tw), niet uit Snizi. Die zijn gecorrigeerd. Bij het eerste opschrijven stond de volgorde van het parkeren omgedraaid; ook dat is hersteld.
+- **Voor de volgende:** het klaar-criterium zegt "elk groepslid". Een ander groepslid moet de keten nog uitleggen. Vóór de lab draait: de poorten van de Snizi-compose naar `127.0.0.1` zetten (zie risico 1 in exploit.md). Blok E (`aanvalsketen`) begint pas als blok B t/m 4.1 klaar is.
+
 ### 2026-12-04 — exploit-onderzoek 2.1: PoC gekozen (Snizi) — Yorben
 - **Wat gedaan:** Claude heeft twee publieke PoC's gelezen en vergeleken (alleen lezen, niet gedraaid). Yorben heeft Snizi gekozen. Gekozen: Snizi ([github.com/Snizi/CVE-2026-18963-Exploit](https://github.com/Snizi/CVE-2026-18963-Exploit)). Afgewezen als basis: prot0tw, omdat de herkomst "reconstructed" is en er geen licentie is.
 - **Waar staat het:** [exploit.md](docs/exploit.md), met de keuze, de bron, de reden en de risico's.
