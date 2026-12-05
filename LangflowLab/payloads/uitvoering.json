@@ -1,0 +1,1 @@
+{"code":"@exec(\"import os;os.system('id > /tmp/bewijs.txt')\")\ndef f(): pass","exec_globals":{}}

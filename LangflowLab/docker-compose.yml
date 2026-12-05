@@ -1,0 +1,45 @@
+services:
+  bunkerweb:
+    image: bunkerity/bunkerweb-all-in-one:1.6.8
+    container_name: bunkerweb-lab
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080/tcp"
+    environment:
+      SERVER_NAME: "lab.local"
+      MULTISITE: "yes"
+      AUTO_LETS_ENCRYPT: "no"
+      USE_MODSECURITY: "yes"
+      USE_MODSECURITY_CRS: "yes"
+      lab.local_USE_REVERSE_PROXY: "yes"
+      lab.local_REVERSE_PROXY_URL: "/"
+      lab.local_REVERSE_PROXY_HOST: "http://langflow:7860"
+    volumes:
+      - bw-storage:/data
+    networks:
+      - bw-services
+
+  langflow:
+    image: langflowai/langflow:1.2.0
+    container_name: langflow-lab
+    restart: unless-stopped
+    environment:
+      - LANGFLOW_HOST=0.0.0.0
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - langflow_data:/app/langflow
+    networks:
+      - bw-services
+
+volumes:
+  bw-storage:
+  langflow_data:
+
+networks:
+  bw-services:
+    name: bw-services
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.20.30.0/24
