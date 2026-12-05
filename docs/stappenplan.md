@@ -4,7 +4,7 @@
  
 De keten valt onder Initial Access (TA0001), via **T1190 Exploit Public-Facing Application**. De Keycloak-login is van buitenaf bereikbaar, en het defect zit in de logica van die publieke applicatie. Initial Access beschrijft hoe de aanvaller binnenkomt. De keten eindigt bij het wachtwoordscherm, dus er wordt daarna niets op de host uitgevoerd.
  
-Execution (TA0002) is daarom niet van toepassing. De reset-flow draait op de Keycloak-server, en de aanvaller voert daar geen eigen code of commando's uit. Hij stuurt gewone HTTP-formulieren naar de login-flow en misbruikt de toestand die de server daarbij bewaart. Een Execution-techniek zoals T1059 (Command and Scripting Interpreter) hoort dus niet bij deze keten.
+Execution (TA0002), via **T1059 Command and Scripting Interpreter**: het operatorscript op de aanvaller-VM voert de aanval uit. Beperking: die uitvoering gebeurt op de aanvaller-VM en niet op het doelwit.
  
 ## Vervolg in de keten
  
