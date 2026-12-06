@@ -4,11 +4,14 @@ services:
     container_name: bunkerweb-lab
     restart: unless-stopped
     ports:
-      - "127.0.0.1:8080:8080/tcp"
+      - "127.0.0.1:8081:8080/tcp"
+      - "127.0.0.1:8444:8443/tcp"
     environment:
       SERVER_NAME: "lab.local"
       MULTISITE: "yes"
       AUTO_LETS_ENCRYPT: "no"
+      GENERATE_SELF_SIGNED_SSL: "yes"
+      lab.local_GENERATE_SELF_SIGNED_SSL: "yes"
       USE_MODSECURITY: "yes"
       USE_MODSECURITY_CRS: "yes"
       lab.local_USE_REVERSE_PROXY: "yes"
@@ -32,9 +35,23 @@ services:
     networks:
       - bw-services
 
+  caddy:
+    image: caddy:2
+    container_name: caddy-https-lab
+    profiles: ["https"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8443:443"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    networks:
+      - bw-services
+
 volumes:
   bw-storage:
   langflow_data:
+  caddy-data:
 
 networks:
   bw-services:

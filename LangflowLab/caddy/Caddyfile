@@ -1,0 +1,8 @@
+{
+	auto_https disable_redirects
+}
+
+localhost:443 {
+	tls internal
+	reverse_proxy langflow:7860
+}
