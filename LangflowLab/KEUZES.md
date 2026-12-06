@@ -61,11 +61,11 @@ Conclusie: de CVE voldoet aan "kritiek", "exploit bestaat" en "niet complex". De
 6. De testrun met de listener gaf dubbele regels. Dat is verklaard, maar het verslag moet het niet als dubbele exfiltratie presenteren.
 7. Het testbestand `exfil/ontvangen/ontvangen-20261205-222808.txt` moet nog verwijderd worden.
 
-**Aanpassingen die ik aanbeveel**
-- De payloads opslaan als bestanden in de repo.
-- In de documentatie de formulering over BunkerWeb aanscherpen.
-- De listener-testbestanden opruimen.
-- Eén keer de versiecontrole op het endpoint of de API proberen, en het resultaat vastleggen.
+**Status van de aanpassingen (bijgewerkt)**
+- Payloads staan nu als bestand in `payloads/` (zonder het ongebruikte veld `exec_globals`, zie `DOCUMENTATIE.md` sectie 6.1).
+- De formulering over BunkerWeb is aangescherpt naar "de standaard CRS-regels blokkeren deze twee payloads".
+- De versiecontrole is gedaan: `GET /api/v1/version` via de proxy geeft `1.2.0`.
+- Nog open: het testbericht `exfil/ontvangen/ontvangen-20261205-222808.txt` moet handmatig verwijderd worden.
 
 ## 4. Waarom we het zo gedaan hebben, en de alternatieven
 
