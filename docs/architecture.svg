@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="480" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">CVE-2026-0770 — Langflow RCE demo architecture</text>
+
+  <!-- Attacker VM -->
+  <rect x="30" y="80" width="250" height="380" rx="10" fill="#fdecf2" stroke="#b33670" stroke-width="2"/>
+  <text x="155" y="108" text-anchor="middle" font-size="15" font-weight="bold" fill="#8a2555">Attacker VM (Kali / Linux)</text>
+  <rect x="55" y="130" width="200" height="90" rx="8" fill="#ffffff" stroke="#b33670"/>
+  <text x="155" y="160" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">exploit.py</text>
+  <text x="155" y="180" text-anchor="middle" font-size="11" fill="#555">recon · exec</text>
+  <text x="155" y="196" text-anchor="middle" font-size="11" fill="#555">reverse shell · exfil</text>
+  <rect x="55" y="350" width="200" height="70" rx="8" fill="#ffffff" stroke="#b33670"/>
+  <text x="155" y="380" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">nc / ncat listener</text>
+  <text x="155" y="400" text-anchor="middle" font-size="11" fill="#555">:4444</text>
+
+  <!-- network band -->
+  <rect x="300" y="80" width="90" height="380" rx="8" fill="#f4f4f4" stroke="#aaa" stroke-dasharray="5 4"/>
+  <text x="345" y="275" text-anchor="middle" font-size="12" fill="#777" transform="rotate(-90 345 275)">host-only network — no internet</text>
+
+  <!-- Victim VM -->
+  <rect x="410" y="80" width="520" height="380" rx="10" fill="#eafaf0" stroke="#2f9e5f" stroke-width="2"/>
+  <text x="670" y="108" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f6e42">Victim VM — Docker (cve-2026-0770-lab)</text>
+
+  <!-- BunkerWeb -->
+  <rect x="435" y="150" width="150" height="120" rx="8" fill="#e4f0fb" stroke="#2f6fb3" stroke-width="2"/>
+  <text x="510" y="190" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d4e80">BunkerWeb</text>
+  <text x="510" y="210" text-anchor="middle" font-size="11" fill="#555">WAF + reverse proxy</text>
+  <text x="510" y="230" text-anchor="middle" font-size="11" fill="#555">:8080 / :8443</text>
+
+  <!-- internal net -->
+  <rect x="620" y="135" width="285" height="300" rx="8" fill="#ffffff" stroke="#2f9e5f" stroke-dasharray="5 4"/>
+  <text x="762" y="156" text-anchor="middle" font-size="11" fill="#2f9e5f">internal docker net: labnet</text>
+
+  <rect x="650" y="175" width="225" height="110" rx="8" fill="#ffffff" stroke="#2f9e5f" stroke-width="2"/>
+  <text x="762" y="208" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Langflow 1.7.3 (uid 1000)</text>
+  <text x="762" y="230" text-anchor="middle" font-size="11" fill="#555">:7860</text>
+  <text x="762" y="250" text-anchor="middle" font-size="11" fill="#b33670">POST /api/v1/validate/code</text>
+
+  <rect x="650" y="320" width="225" height="95" rx="8" fill="#fff8e1" stroke="#c7971f" stroke-width="2"/>
+  <text x="762" y="350" text-anchor="middle" font-size="13" font-weight="bold" fill="#8a6a10">Seeded FAKE test data</text>
+  <text x="762" y="370" text-anchor="middle" font-size="11" fill="#555">/app/testdata</text>
+  <text x="762" y="388" text-anchor="middle" font-size="11" fill="#555">fake_secrets.env · test_flow.json</text>
+
+  <!-- arrows markers -->
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#333"/></marker>
+    <marker id="arrR" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#b33670"/></marker>
+  </defs>
+
+  <!-- (1) direct to Langflow -->
+  <path d="M255 165 H 420 Q 625 165 648 210" fill="none" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="470" y="150" font-size="11" font-weight="bold" fill="#333">(1) DIRECT :7860 — no WAF</text>
+
+  <!-- (2) to BunkerWeb -->
+  <path d="M255 200 H 433" fill="none" stroke="#333" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="300" y="195" font-size="11" font-weight="bold" fill="#333">(2) WAF :8080</text>
+  <!-- BunkerWeb -> Langflow -->
+  <path d="M585 215 H 648" fill="none" stroke="#2f6fb3" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="590" y="208" font-size="10" fill="#1d4e80">proxy</text>
+
+  <!-- Langflow -> test data -->
+  <path d="M762 285 V 318" fill="none" stroke="#c7971f" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- (3) reverse shell back -->
+  <path d="M650 265 Q 330 300 258 385" fill="none" stroke="#b33670" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrR)"/>
+  <text x="360" y="330" font-size="11" font-weight="bold" fill="#b33670">(3) reverse shell /dev/tcp :4444</text>
+</svg>

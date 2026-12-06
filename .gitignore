@@ -1,0 +1,10 @@
+# Run artifacts
+loot/
+scripts/_loot/
+attacker/loot/
+**/__pycache__/
+*.pyc
+
+# Keep victim/.env.example tracked; the live .env is fine to keep for the lab,
+# but if you put a real host-only IP in it and don't want it committed, ignore it:
+# victim/.env

@@ -1,0 +1,93 @@
+# CVE-2026-0770 — vulnerable lab (victim side)
+#
+# Runs ONE pinned, vulnerable Langflow, reachable two ways:
+#   - direct   : host ${BIND_ADDR}:${DIRECT_PORT}  -> langflow:7860   (NO WAF)
+#   - via WAF  : host ${BIND_ADDR}:${WAF_PORT}      -> bunkerweb -> langflow:7860
+#
+# Langflow itself sits on an internal Docker network and is never published
+# except through the two chosen ports. Bind address defaults to loopback
+# (127.0.0.1); set BIND_ADDR in .env to the victim VM's host-only NIC for the
+# two-VM demo. See .env.example.
+#
+# Start (default-rule WAF):   docker compose up -d
+# Custom-rule WAF:            set CUSTOM_MODSEC_RULE in .env, then docker compose up -d
+# Teardown (incl. volumes):   docker compose down -v
+
+name: cve-2026-0770-lab
+
+services:
+  langflow:
+    # Pinned AFFECTED version. Never use a floating tag such as `latest`:
+    # it can silently become patched and break reproducibility.
+    # If 1.7.3 proves not exploitable in testing, fall back to a lower
+    # affected version (see docs/README.md "Version fallback").
+    image: langflowai/langflow:${LANGFLOW_VERSION:-1.7.3}
+    container_name: lab-langflow
+    restart: unless-stopped
+    environment:
+      - LANGFLOW_HOST=0.0.0.0
+      - LANGFLOW_PORT=7860
+      # --- clearly FAKE test data for the Exfiltration phase ---
+      # Not real credentials. See seed/ for details.
+      - FAKE_OPENAI_API_KEY=sk-TEST-FAKE-0000000000000000-do-not-use
+      - FAKE_DB_PASSWORD=TEST-FAKE-langflow-lab-password
+      - LAB_MARKER=THIS-IS-LAB-TEST-DATA-NOT-REAL
+    volumes:
+      # Seeded fake test data, read by the exfiltration step over RCE.
+      - ./seed:/app/testdata:ro
+    networks:
+      - labnet
+    # Lets the host smoke test receive the reverse shell as host.docker.internal
+    # on both Docker Desktop and native Linux Docker. (On the two-VM demo the
+    # reverse-shell --lhost is the attacker VM IP instead.)
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # DIRECT entry point — bypasses BunkerWeb entirely.
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:${DIRECT_PORT:-7860}:7860"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; urllib.request.urlopen('http://127.0.0.1:7860/health'); sys.exit(0)\" || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 90s
+
+  bunkerweb:
+    # BunkerWeb all-in-one: WAF + reverse proxy in a single container.
+    image: bunkerity/bunkerweb-all-in-one:${BUNKERWEB_VERSION:-1.6.1}
+    container_name: lab-bunkerweb
+    restart: unless-stopped
+    depends_on:
+      - langflow
+    environment:
+      - SERVER_NAME=${SERVER_NAME:-localhost}
+      - HTTP_PORT=8080
+      - HTTPS_PORT=8443
+      - AUTO_LETS_ENCRYPT=no
+      - DISABLE_DEFAULT_SERVER=no
+      # Reverse proxy -> Langflow (internal network name, not published)
+      - USE_REVERSE_PROXY=yes
+      - REVERSE_PROXY_HOST=http://langflow:7860
+      - REVERSE_PROXY_URL=/
+      - REVERSE_PROXY_WS=yes
+      # --- WAF: default rule set (ModSecurity + OWASP CRS) ---
+      - USE_MODSECURITY=yes
+      - USE_MODSECURITY_CRS=yes
+      # Allow the lab's private ranges to reach the BunkerWeb API/UI.
+      - API_WHITELIST_IP=127.0.0.0/8 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16
+      # --- Custom-rule mode (toggle) ---
+      # Empty by default (= default-rule mode). Set CUSTOM_MODSEC_RULE in .env
+      # to the one-line SecRule in .env.example to enable the CVE virtual patch.
+      - CUSTOM_CONF_MODSEC_block_cve_2026_0770=${CUSTOM_MODSEC_RULE:-}
+    networks:
+      - labnet
+    # WAF entry point.
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:${WAF_PORT:-8080}:8080"
+      - "${BIND_ADDR:-127.0.0.1}:${WAF_HTTPS_PORT:-8443}:8443"
+
+networks:
+  labnet:
+    # Internal lab network. Langflow is only reachable here and via the two
+    # explicitly published ports above.
+    driver: bridge

@@ -1,0 +1,23 @@
+{
+  "_comment": "FAKE lab test flow — not a real Langflow export. Marker: THIS-IS-LAB-TEST-DATA-NOT-REAL",
+  "name": "Lab Test Flow (FAKE)",
+  "description": "Dummy flow used only as exfiltration target for the CVE-2026-0770 demo.",
+  "data": {
+    "nodes": [
+      {
+        "id": "openai-1",
+        "type": "OpenAIModel",
+        "config": {
+          "api_key": "sk-TEST-FAKE-0000000000000000000000000000-do-not-use",
+          "model": "gpt-4o-mini"
+        }
+      },
+      {
+        "id": "prompt-1",
+        "type": "PromptTemplate",
+        "config": { "template": "You are a helpful lab assistant. {input}" }
+      }
+    ],
+    "edges": [{ "source": "prompt-1", "target": "openai-1" }]
+  }
+}
