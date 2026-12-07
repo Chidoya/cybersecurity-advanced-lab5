@@ -1,6 +1,6 @@
-"""Ontvanger voor het exfiltratie-bewijs, draait op de aanvaller-machine (host).
+"""Ontvanger voor het exfiltratie-bewijs, draait op de aanvaller-machine (Kali).
 
-Luistert op 127.0.0.1:9000, ontvangt POST /upload en bewaart de body in ./ontvangen/.
+Luistert op 0.0.0.0:9000 (zodat de victim-VM hem bereikt), ontvangt POST /upload en bewaart de body in ./ontvangen/.
 Enkel voor het labo met neptestdata.
 """
 import os
@@ -28,4 +28,4 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    HTTPServer(("127.0.0.1", 9000), Handler).serve_forever()
+    HTTPServer(("0.0.0.0", 9000), Handler).serve_forever()
