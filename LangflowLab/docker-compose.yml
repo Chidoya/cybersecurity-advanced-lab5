@@ -4,16 +4,25 @@ services:
     container_name: bunkerweb-lab
     restart: unless-stopped
     ports:
+<<<<<<< Updated upstream
       - "127.0.0.1:8081:8080/tcp"
       - "127.0.0.1:8444:8443/tcp"
+=======
+      - "8080:8080/tcp"
+>>>>>>> Stashed changes
     environment:
       SERVER_NAME: "lab.local"
       MULTISITE: "yes"
       AUTO_LETS_ENCRYPT: "no"
+<<<<<<< Updated upstream
       GENERATE_SELF_SIGNED_SSL: "yes"
       lab.local_GENERATE_SELF_SIGNED_SSL: "yes"
       USE_MODSECURITY: "yes"
       USE_MODSECURITY_CRS: "yes"
+=======
+      USE_MODSECURITY: "no"
+      USE_MODSECURITY_CRS: "no"
+>>>>>>> Stashed changes
       lab.local_USE_REVERSE_PROXY: "yes"
       lab.local_REVERSE_PROXY_URL: "/"
       lab.local_REVERSE_PROXY_HOST: "http://langflow:7860"
